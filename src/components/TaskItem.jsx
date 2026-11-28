@@ -67,7 +67,11 @@ function TaskItem({ task, onToggle, onEdit, onDelete }) {
 
       <div className="task-actions">
         {!isEditing && (
-          <button type="button" className="btn btn-small" onClick={startEditing}>
+          <button
+            type="button"
+            className="btn btn-small"
+            onClick={startEditing}
+          >
             Edit
           </button>
         )}

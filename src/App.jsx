@@ -1,27 +1,17 @@
-
 import { useState } from 'react';
-import {
-  Button,
-  Input,
-  Card,
-  Badge,
-  Modal,
-  Navbar,
-} from './components';
-
+import { Button, Input, Card, Badge, Modal, Navbar } from './components';
 import TasksPage from './pages/TasksPage';
 import { useHashRoute } from './hooks/useHashRoute';
-
 import './App.css';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'Tasks', href: '#tasks' },
+  { label: 'About', href: '#about' },
 ];
 
 function App() {
   const route = useHashRoute();
-
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -70,19 +60,13 @@ function App() {
               placeholder="Enter your name"
               required
             />
-
             <Input
               label="Email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              error={
-                email && !email.includes('@')
-                  ? 'Enter a valid email'
-                  : ''
-              }
+              error={email && !email.includes('@') ? 'Enter a valid email' : ''}
             />
-
             <Input
               label="Disabled input"
               value="Cannot edit"
@@ -118,52 +102,32 @@ function App() {
                 </>
               }
             >
-              <p style={{ margin: 0 }}>
-                Write the component documentation.
-              </p>
+              <p style={{ margin: 0 }}>Write the component documentation.</p>
               <Badge text="High priority" variant="danger" />
             </Card>
 
             <Card title="Test on mobile">
-              <p style={{ margin: 0 }}>
-                Check 320px, 768px and 1024px widths.
-              </p>
+              <p style={{ margin: 0 }}>Check 320px, 768px and 1024px widths.</p>
               <Badge text="Pending" variant="warning" />
             </Card>
           </div>
 
           <h2>Modal</h2>
-          <Button onClick={() => setIsModalOpen(true)}>
-            Open modal
-          </Button>
+          <Button onClick={() => setIsModalOpen(true)}>Open modal</Button>
 
           <Modal
             isOpen={isModalOpen}
             onClose={() => setIsModalOpen(false)}
             title="Delete task?"
           >
-            <p style={{ margin: 0 }}>
-              This action cannot be undone.
-            </p>
-
+            <p style={{ margin: 0 }}>This action cannot be undone.</p>
             <div
-              style={{
-                display: 'flex',
-                gap: 8,
-                justifyContent: 'flex-end',
-              }}
+              style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}
             >
-              <Button
-                variant="secondary"
-                onClick={() => setIsModalOpen(false)}
-              >
+              <Button variant="secondary" onClick={() => setIsModalOpen(false)}>
                 Cancel
               </Button>
-
-              <Button
-                variant="danger"
-                onClick={() => setIsModalOpen(false)}
-              >
+              <Button variant="danger" onClick={() => setIsModalOpen(false)}>
                 Delete
               </Button>
             </div>

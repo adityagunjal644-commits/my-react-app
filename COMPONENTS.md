@@ -12,16 +12,17 @@ This document explains the design and implementation of a small, reusable UI com
 
 The library contains six components:
 
-| Component | Purpose |
-|---|---|
-| Button | Triggers actions (save, edit, delete) |
-| Input | Text entry with label and error message |
-| Card | Groups related content, such as one task |
-| Badge | Short status or priority tag |
-| Modal | Dialog that asks for attention or confirmation |
-| Navbar | Responsive site navigation |
+| Component | Purpose                                        |
+| --------- | ---------------------------------------------- |
+| Button    | Triggers actions (save, edit, delete)          |
+| Input     | Text entry with label and error message        |
+| Card      | Groups related content, such as one task       |
+| Badge     | Short status or priority tag                   |
+| Modal     | Dialog that asks for attention or confirmation |
+| Navbar    | Responsive site navigation                     |
 
 **Design goals**
+
 - **Reusable:** every component is controlled through props, with no hard-coded content.
 - **Consistent:** all components share the same colors, spacing and radius through CSS variables.
 - **Accessible:** semantic HTML, labels, keyboard support and visible focus styles.
@@ -89,15 +90,15 @@ import { Button, Input, Card, Badge, Modal, Navbar } from './components';
 
 **Props**
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | node | required | Text or content inside the button |
-| `variant` | `'primary'` \| `'secondary'` \| `'danger'` | `'primary'` | Visual style |
-| `size` | `'sm'` \| `'md'` \| `'lg'` | `'md'` | Button size |
-| `disabled` | boolean | `false` | Disables the button |
-| `fullWidth` | boolean | `false` | Stretches to the width of its container |
-| `type` | `'button'` \| `'submit'` \| `'reset'` | `'button'` | HTML button type |
-| `onClick` | function | none | Called when the button is clicked |
+| Prop        | Type                                       | Default     | Description                             |
+| ----------- | ------------------------------------------ | ----------- | --------------------------------------- |
+| `children`  | node                                       | required    | Text or content inside the button       |
+| `variant`   | `'primary'` \| `'secondary'` \| `'danger'` | `'primary'` | Visual style                            |
+| `size`      | `'sm'` \| `'md'` \| `'lg'`                 | `'md'`      | Button size                             |
+| `disabled`  | boolean                                    | `false`     | Disables the button                     |
+| `fullWidth` | boolean                                    | `false`     | Stretches to the width of its container |
+| `type`      | `'button'` \| `'submit'` \| `'reset'`      | `'button'`  | HTML button type                        |
+| `onClick`   | function                                   | none        | Called when the button is clicked       |
 
 **Usage**
 
@@ -109,10 +110,12 @@ import { Button, Input, Card, Badge, Modal, Navbar } from './components';
 ```
 
 **Implementation**
+
 - Builds a class list such as `btn btn-primary btn-md`, and adds `btn-full` when `fullWidth` is true.
 - Uses `rem` units so text size follows the user's browser settings.
 
 **Accessibility**
+
 - Uses a real `<button>` element, so Enter and Space work without extra code.
 - `type="button"` by default, which prevents accidental form submits.
 - A visible focus outline appears with the keyboard (`:focus-visible`).
@@ -132,16 +135,16 @@ import { Button, Input, Card, Badge, Modal, Navbar } from './components';
 
 **Props**
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `label` | string | required | Visible label text |
-| `value` | string | required | Current value (controlled input) |
-| `onChange` | function | required | Called when the user types |
-| `type` | string | `'text'` | HTML input type (`text`, `email`, `password`) |
-| `placeholder` | string | `''` | Hint text |
-| `error` | string | `''` | Error message; also turns the border red |
-| `required` | boolean | `false` | Marks the field as required |
-| `disabled` | boolean | `false` | Disables the field |
+| Prop          | Type     | Default  | Description                                   |
+| ------------- | -------- | -------- | --------------------------------------------- |
+| `label`       | string   | required | Visible label text                            |
+| `value`       | string   | required | Current value (controlled input)              |
+| `onChange`    | function | required | Called when the user types                    |
+| `type`        | string   | `'text'` | HTML input type (`text`, `email`, `password`) |
+| `placeholder` | string   | `''`     | Hint text                                     |
+| `error`       | string   | `''`     | Error message; also turns the border red      |
+| `required`    | boolean  | `false`  | Marks the field as required                   |
+| `disabled`    | boolean  | `false`  | Disables the field                            |
 
 **Usage**
 
@@ -154,14 +157,16 @@ const [email, setEmail] = useState('');
   value={email}
   onChange={(e) => setEmail(e.target.value)}
   error={email && !email.includes('@') ? 'Enter a valid email' : ''}
-/>
+/>;
 ```
 
 **Implementation**
+
 - A unique `id` is generated with React's `useId()`, so several inputs on one page never share an id.
 - The error message gets its own id, which is linked to the input.
 
 **Accessibility**
+
 - `<label htmlFor>` connects the label to the input, so clicking the label focuses the field.
 - `aria-invalid` tells screen readers when the value is wrong.
 - `aria-describedby` links the input to its error message.
@@ -181,12 +186,12 @@ const [email, setEmail] = useState('');
 
 **Props**
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `title` | string | none | Heading of the card |
-| `children` | node | none | Main content |
-| `footer` | node | none | Area for actions, such as buttons |
-| `headingLevel` | number (1 to 6) | `3` | Which heading tag the title uses |
+| Prop           | Type            | Default | Description                       |
+| -------------- | --------------- | ------- | --------------------------------- |
+| `title`        | string          | none    | Heading of the card               |
+| `children`     | node            | none    | Main content                      |
+| `footer`       | node            | none    | Area for actions, such as buttons |
+| `headingLevel` | number (1 to 6) | `3`     | Which heading tag the title uses  |
 
 **Usage**
 
@@ -196,7 +201,9 @@ const [email, setEmail] = useState('');
   footer={
     <>
       <Button size="sm">Edit</Button>
-      <Button size="sm" variant="danger">Delete</Button>
+      <Button size="sm" variant="danger">
+        Delete
+      </Button>
     </>
   }
 >
@@ -206,10 +213,12 @@ const [email, setEmail] = useState('');
 ```
 
 **Implementation**
+
 - The title tag is chosen dynamically (`h2`, `h3`, and so on), so the page heading order stays correct wherever the card is used.
 - The footer is only drawn if a `footer` prop is passed.
 
 **Accessibility**
+
 - Uses the semantic `<article>` element.
 - A real heading tag lets screen reader users jump between cards.
 
@@ -225,10 +234,10 @@ const [email, setEmail] = useState('');
 
 **Props**
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `text` | string | required | Text shown in the badge |
-| `variant` | `'info'` \| `'success'` \| `'warning'` \| `'danger'` | `'info'` | Color style |
+| Prop      | Type                                                 | Default  | Description             |
+| --------- | ---------------------------------------------------- | -------- | ----------------------- |
+| `text`    | string                                               | required | Text shown in the badge |
+| `variant` | `'info'` \| `'success'` \| `'warning'` \| `'danger'` | `'info'` | Color style             |
 
 **Usage**
 
@@ -241,6 +250,7 @@ const [email, setEmail] = useState('');
 **Implementation:** a `<span>` with the classes `badge badge-<variant>`, shaped as a pill with `border-radius: 999px`.
 
 **Accessibility**
+
 - The status is always written as text, so meaning never depends on color alone.
 - Text and background colors are chosen to keep good contrast.
 
@@ -254,12 +264,12 @@ const [email, setEmail] = useState('');
 
 **Props**
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `isOpen` | boolean | required | Shows or hides the modal |
-| `onClose` | function | required | Called when the user closes the modal |
-| `title` | string | required | Dialog heading |
-| `children` | node | none | Dialog content |
+| Prop       | Type     | Default  | Description                           |
+| ---------- | -------- | -------- | ------------------------------------- |
+| `isOpen`   | boolean  | required | Shows or hides the modal              |
+| `onClose`  | function | required | Called when the user closes the modal |
+| `title`    | string   | required | Dialog heading                        |
+| `children` | node     | none     | Dialog content                        |
 
 **Usage**
 
@@ -275,11 +285,13 @@ const [isOpen, setIsOpen] = useState(false);
 ```
 
 **Implementation**
+
 - Returns `null` when `isOpen` is false, so nothing is drawn.
 - A `useEffect` runs when the modal opens. It saves the previously focused element, moves focus into the dialog, locks page scroll, and adds a keyboard listener. The cleanup function reverses all of this when the modal closes.
 - Clicking the dark overlay closes the modal, while clicks inside the dialog do not (`stopPropagation`).
 
 **Accessibility**
+
 - `role="dialog"` and `aria-modal="true"` identify it as a dialog.
 - `aria-labelledby` links the dialog to its title.
 - **Esc** closes the modal.
@@ -299,10 +311,10 @@ const [isOpen, setIsOpen] = useState(false);
 
 **Props**
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `brand` | string | required | Name or logo text on the left |
-| `links` | array of `{ label, href }` | `[]` | Navigation links |
+| Prop    | Type                       | Default  | Description                   |
+| ------- | -------------------------- | -------- | ----------------------------- |
+| `brand` | string                     | required | Name or logo text on the left |
+| `links` | array of `{ label, href }` | `[]`     | Navigation links              |
 
 **Usage**
 
@@ -313,27 +325,35 @@ const NAV_LINKS = [
   { label: 'About', href: '#about' },
 ];
 
-<Navbar brand="Task Manager" links={NAV_LINKS} />
+<Navbar brand="Task Manager" links={NAV_LINKS} />;
 ```
 
 **Implementation**
+
 - A `useState` value (`open`) controls whether the mobile menu is visible.
 - Links are created from the `links` array with `map()`.
 - The menu closes when a link is clicked.
 
 **Accessibility**
+
 - Uses `<header>` and `<nav aria-label="Main navigation">` landmarks.
 - The menu button has `aria-label`, `aria-expanded` (true or false) and `aria-controls`.
 - Links and the button show a visible focus outline.
 
 **Responsive (mobile-first)**
+
 - Below 768px: the links are hidden and a ☰ button shows or hides them as a vertical list.
 - From 768px: the ☰ button is hidden and the links sit in a row.
 
 ```css
 @media (min-width: 768px) {
-  .navbar-toggle { display: none; }
-  .navbar-links { display: flex; flex-direction: row; }
+  .navbar-toggle {
+    display: none;
+  }
+  .navbar-links {
+    display: flex;
+    flex-direction: row;
+  }
 }
 ```
 
@@ -354,15 +374,15 @@ const NAV_LINKS = [
 
 ## 6. Accessibility Summary
 
-| Practice | Where it is used |
-|---|---|
-| Semantic HTML (`button`, `nav`, `header`, `article`, `label`) | All components |
-| Keyboard operation (Tab, Enter, Esc) | Button, Navbar, Modal |
-| Visible focus outline | Button, Input, Navbar, Modal close button |
-| ARIA attributes (`aria-invalid`, `aria-describedby`, `aria-expanded`, `aria-modal`, `aria-labelledby`) | Input, Navbar, Modal |
-| Focus management (trap and restore) | Modal |
-| Meaning not shown by color alone | Badge, Input error |
-| Text labels for icon-only buttons | Modal close, Navbar toggle |
+| Practice                                                                                               | Where it is used                          |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| Semantic HTML (`button`, `nav`, `header`, `article`, `label`)                                          | All components                            |
+| Keyboard operation (Tab, Enter, Esc)                                                                   | Button, Navbar, Modal                     |
+| Visible focus outline                                                                                  | Button, Input, Navbar, Modal close button |
+| ARIA attributes (`aria-invalid`, `aria-describedby`, `aria-expanded`, `aria-modal`, `aria-labelledby`) | Input, Navbar, Modal                      |
+| Focus management (trap and restore)                                                                    | Modal                                     |
+| Meaning not shown by color alone                                                                       | Badge, Input error                        |
+| Text labels for icon-only buttons                                                                      | Modal close, Navbar toggle                |
 
 ---
 
@@ -372,28 +392,28 @@ const NAV_LINKS = [
 
 Tested with Chrome DevTools device mode.
 
-| Width | Device type | What was checked | Result | Screenshot |
-|---|---|---|---|---|
-| 320px | Small phone | ☰ menu, one-column cards, no sideways scroll | (fill in) | ![320px](docs/screenshots/mobile-320.png) |
-| 375px | Phone | ☰ menu opens and closes | (fill in) | ![375px](docs/screenshots/navbar-mobile-open.png) |
-| 768px | Tablet | Links in a row | (fill in) | ![768px](docs/screenshots/tablet-768.png) |
-| 1024px | Laptop | Cards side by side | (fill in) | ![1024px](docs/screenshots/laptop-1024.png) |
+| Width  | Device type | What was checked                              | Result    | Screenshot                                        |
+| ------ | ----------- | --------------------------------------------- | --------- | ------------------------------------------------- |
+| 320px  | Small phone | ☰ menu, one-column cards, no sideways scroll | (fill in) | ![320px](docs/screenshots/mobile-320.png)         |
+| 375px  | Phone       | ☰ menu opens and closes                      | (fill in) | ![375px](docs/screenshots/navbar-mobile-open.png) |
+| 768px  | Tablet      | Links in a row                                | (fill in) | ![768px](docs/screenshots/tablet-768.png)         |
+| 1024px | Laptop      | Cards side by side                            | (fill in) | ![1024px](docs/screenshots/laptop-1024.png)       |
 
 ### 7.2 Browsers
 
-| Browser | Result | Screenshot |
-|---|---|---|
-| Google Chrome | Pass | ![Chrome](docs/screenshots/chrome-browser.png) |
-| Microsoft Edge | Pass | ![Edge](docs/screenshots/edge-browser.png) |
+| Browser        | Result | Screenshot                                     |
+| -------------- | ------ | ---------------------------------------------- |
+| Google Chrome  | Pass   | ![Chrome](docs/screenshots/chrome-browser.png) |
+| Microsoft Edge | Pass   | ![Edge](docs/screenshots/edge-browser.png)     |
 
 ### 7.3 Keyboard testing
 
-| Test | Expected | Result |
-|---|---|---|
-| Press Tab on the page | Blue outline moves through buttons and links | (fill in) |
-| Open the modal, press Tab repeatedly | Focus stays inside the modal | (fill in) |
-| Press Esc in the modal | Modal closes and focus returns to the opening button | (fill in) |
-| Type `abc` in the Email field | Red error message appears | (fill in) |
+| Test                                 | Expected                                             | Result    |
+| ------------------------------------ | ---------------------------------------------------- | --------- |
+| Press Tab on the page                | Blue outline moves through buttons and links         | (fill in) |
+| Open the modal, press Tab repeatedly | Focus stays inside the modal                         | (fill in) |
+| Press Esc in the modal               | Modal closes and focus returns to the opening button | (fill in) |
+| Type `abc` in the Email field        | Red error message appears                            | (fill in) |
 
 ### 7.4 Code quality
 

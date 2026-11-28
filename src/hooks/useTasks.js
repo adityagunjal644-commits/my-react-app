@@ -1,8 +1,5 @@
 import { useContext, useMemo } from 'react';
-import {
-  TaskStateContext,
-  TaskDispatchContext,
-} from '../context/TaskContext';
+import { TaskStateContext, TaskDispatchContext } from '../context/TaskContext';
 import {
   addTask,
   toggleTask,
@@ -47,5 +44,5 @@ export function useTasks() {
   // Derived data: recomputed only when the task list changes.
   const stats = useMemo(() => getStats(tasks), [tasks]);
 
- return { tasks, stats, ...actions };
+  return { tasks, stats, ...actions };
 }
