@@ -1,0 +1,262 @@
+/*
+ * TaskFlow (Week 3) styles.
+ * Every rule is scoped under .taskflow so it cannot clash with the Week 2
+ * component library (which also uses class names like .btn and .badge).
+ */
+.taskflow {
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --border: #e3e6ee;
+  --accent: #4f46e5;
+  --accent-contrast: #ffffff;
+  --danger: #dc2626;
+  --high: #dc2626;
+  --medium: #d97706;
+  --low: #16a34a;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  min-height: calc(100vh - 64px);
+}
+
+[data-theme='dark'] .taskflow {
+  --bg: #12141b;
+  --surface: #1b1e28;
+  --text: #e8eaf0;
+  --muted: #9aa1b2;
+  --border: #2c3040;
+  --accent: #818cf8;
+  --accent-contrast: #12141b;
+  --danger: #f87171;
+  --high: #f87171;
+  --medium: #fbbf24;
+  --low: #4ade80;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+.taskflow *,
+.taskflow *::before,
+.taskflow *::after {
+  box-sizing: border-box;
+}
+
+.taskflow .app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+.taskflow .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.taskflow .header h1 {
+  margin: 0;
+  font-size: 1.9rem;
+}
+.taskflow .subtitle {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.taskflow .board {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- shared controls ---------- */
+.taskflow .input {
+  padding: 9px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.taskflow .input:focus-visible,
+.taskflow .btn:focus-visible,
+.taskflow .segment:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.taskflow .input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.taskflow .grow {
+  flex: 1;
+  min-width: 0;
+}
+.taskflow .btn {
+  padding: 9px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.taskflow .btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.taskflow .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.taskflow .btn-primary {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.taskflow .btn-ghost {
+  white-space: nowrap;
+}
+.taskflow .btn-small {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+}
+.taskflow .btn-danger {
+  color: var(--danger);
+}
+
+/* ---------- form ---------- */
+.taskflow .task-form-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.taskflow .error {
+  margin: 6px 0 0;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+/* ---------- stats ---------- */
+.taskflow .stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.taskflow .stat-numbers {
+  display: flex;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.taskflow .stat-numbers strong {
+  color: var(--text);
+}
+.taskflow .progress {
+  flex: 1;
+  min-width: 120px;
+  height: 8px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.taskflow .progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+/* ---------- filters ---------- */
+.taskflow .filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.taskflow .segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.taskflow .segment {
+  padding: 9px 12px;
+  font: inherit;
+  color: var(--muted);
+  background: var(--surface);
+  border: 0;
+  cursor: pointer;
+}
+.taskflow .segment + .segment {
+  border-left: 1px solid var(--border);
+}
+.taskflow .segment.is-active {
+  color: var(--accent-contrast);
+  background: var(--accent);
+}
+
+/* ---------- list ---------- */
+.taskflow .task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.taskflow .task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.taskflow .task.is-done .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.taskflow .task-title {
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+.taskflow .task-actions {
+  display: flex;
+  gap: 6px;
+}
+.taskflow .badge {
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+}
+.taskflow .badge-high {
+  color: var(--high);
+}
+.taskflow .badge-medium {
+  color: var(--medium);
+}
+.taskflow .badge-low {
+  color: var(--low);
+}
+.taskflow .empty {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .taskflow .task {
+    flex-wrap: wrap;
+  }
+}
