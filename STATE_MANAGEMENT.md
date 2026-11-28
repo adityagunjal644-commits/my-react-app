@@ -98,17 +98,17 @@ user clicks "Add task"
 The rules: put state in the lowest place that still works, and never store
 what you can calculate.
 
-| State | Where | Tool | Why |
-|---|---|---|---|
-| Task list | `TaskProvider` | `useReducer` + Context | Shared by many components; every change is one of a few named transitions on one array, so a reducer keeps the rules in one tested place |
-| Theme | `ThemeProvider` | `useLocalStorage` + Context | Needed across the page, but changes for reasons unrelated to tasks |
-| Filter status, sort order | `useTaskFilters` | `useLocalStorage` | A preference worth remembering; only the board needs it |
-| Search text | `useTaskFilters` | `useState` + `useDebounce` | Temporary; debounced so filtering does not run on every keystroke |
-| Form inputs, error message | `TaskForm` | `useState` | Temporary and local; nothing else needs it until submit |
-| `isEditing`, edit draft | `TaskItem` | `useState` | Only one row cares |
-| Visible (filtered and sorted) tasks | derived | `useMemo` | Computed from tasks and filters, never stored, so it cannot go out of sync |
-| Stats (total, active, done, %) | derived | `useMemo` | Same reason |
-| Current page (`home` / `tasks`) | `useHashRoute` | `useState` + `useEffect` | Mirrors the URL hash |
+| State                               | Where            | Tool                        | Why                                                                                                                                      |
+| ----------------------------------- | ---------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Task list                           | `TaskProvider`   | `useReducer` + Context      | Shared by many components; every change is one of a few named transitions on one array, so a reducer keeps the rules in one tested place |
+| Theme                               | `ThemeProvider`  | `useLocalStorage` + Context | Needed across the page, but changes for reasons unrelated to tasks                                                                       |
+| Filter status, sort order           | `useTaskFilters` | `useLocalStorage`           | A preference worth remembering; only the board needs it                                                                                  |
+| Search text                         | `useTaskFilters` | `useState` + `useDebounce`  | Temporary; debounced so filtering does not run on every keystroke                                                                        |
+| Form inputs, error message          | `TaskForm`       | `useState`                  | Temporary and local; nothing else needs it until submit                                                                                  |
+| `isEditing`, edit draft             | `TaskItem`       | `useState`                  | Only one row cares                                                                                                                       |
+| Visible (filtered and sorted) tasks | derived          | `useMemo`                   | Computed from tasks and filters, never stored, so it cannot go out of sync                                                               |
+| Stats (total, active, done, %)      | derived          | `useMemo`                   | Same reason                                                                                                                              |
+| Current page (`home` / `tasks`)     | `useHashRoute`   | `useState` + `useEffect`    | Mirrors the URL hash                                                                                                                     |
 
 ### Design decisions and rationale
 
@@ -147,16 +147,16 @@ what you can calculate.
 
 ## 6. Hooks used
 
-| Hook | Where | Purpose |
-|---|---|---|
-| `useState` | `TaskForm`, `TaskItem`, `useTaskFilters`, `useLocalStorage`, `useDebounce`, `useHashRoute` | Local and temporary state |
-| `useReducer` | `TaskProvider` | Task state transitions |
-| `useEffect` | `TaskProvider`, `ThemeProvider`, `useLocalStorage`, `useDebounce`, `useHashRoute`, `TaskItem` | Persistence, DOM attribute, event listeners, debounce timer, focus |
-| `useContext` | `useTasks`, `useTheme` | Read shared state |
-| `useMemo` | `useTasks`, `useTaskFilters`, `ThemeProvider` | Derived data, stable context value |
-| `useCallback` | `ThemeProvider` | Stable `toggleTheme` |
-| `useRef` | `TaskForm`, `TaskItem` | Focus management without re-rendering |
-| `React.memo` | `TaskItem` | Skip re-rendering unchanged rows |
+| Hook          | Where                                                                                         | Purpose                                                            |
+| ------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `useState`    | `TaskForm`, `TaskItem`, `useTaskFilters`, `useLocalStorage`, `useDebounce`, `useHashRoute`    | Local and temporary state                                          |
+| `useReducer`  | `TaskProvider`                                                                                | Task state transitions                                             |
+| `useEffect`   | `TaskProvider`, `ThemeProvider`, `useLocalStorage`, `useDebounce`, `useHashRoute`, `TaskItem` | Persistence, DOM attribute, event listeners, debounce timer, focus |
+| `useContext`  | `useTasks`, `useTheme`                                                                        | Read shared state                                                  |
+| `useMemo`     | `useTasks`, `useTaskFilters`, `ThemeProvider`                                                 | Derived data, stable context value                                 |
+| `useCallback` | `ThemeProvider`                                                                               | Stable `toggleTheme`                                               |
+| `useRef`      | `TaskForm`, `TaskItem`                                                                        | Focus management without re-rendering                              |
+| `React.memo`  | `TaskItem`                                                                                    | Skip re-rendering unchanged rows                                   |
 
 ## 7. Custom hooks: design and usage
 
@@ -169,7 +169,7 @@ hooks. It lets you reuse stateful logic (not UI) in any component.
 
 ```jsx
 const [theme, setTheme] = useLocalStorage('app.theme', 'light');
-setTheme('dark');                              // same API as useState
+setTheme('dark'); // same API as useState
 setTheme((t) => (t === 'light' ? 'dark' : 'light'));
 ```
 
@@ -197,8 +197,15 @@ is what produces the debounce behaviour.
 The public API for task state. It hides the context and reducer wiring.
 
 ```jsx
-const { tasks, stats, addTask, toggleTask, editTask, deleteTask, clearCompleted } =
-  useTasks();
+const {
+  tasks,
+  stats,
+  addTask,
+  toggleTask,
+  editTask,
+  deleteTask,
+  clearCompleted,
+} = useTasks();
 
 addTask('Write documentation', 'high');
 toggleTask(task.id);
@@ -247,7 +254,7 @@ return route === 'tasks' ? <TasksPage /> : <ComponentLibrary />;
   <TaskProvider>
     <TaskBoard />
   </TaskProvider>
-</ThemeProvider>
+</ThemeProvider>;
 
 // any descendant, at any depth, with no prop drilling
 const { tasks, addTask } = useTasks();

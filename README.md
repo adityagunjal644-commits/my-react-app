@@ -2,10 +2,10 @@
 
 A React 19 + Vite project built during the YUVA internship.
 
-| Week | Topic | Where to look |
-|---|---|---|
-| 2 | Reusable UI component library | Home page, [COMPONENTS.md](COMPONENTS.md) |
-| 3 | State management and custom hooks (task manager) | **Tasks** page, [STATE_MANAGEMENT.md](STATE_MANAGEMENT.md) |
+| Week | Topic                                            | Where to look                                              |
+| ---- | ------------------------------------------------ | ---------------------------------------------------------- |
+| 2    | Reusable UI component library                    | Home page, [COMPONENTS.md](COMPONENTS.md)                  |
+| 3    | State management and custom hooks (task manager) | **Tasks** page, [STATE_MANAGEMENT.md](STATE_MANAGEMENT.md) |
 
 ## Getting started
 
