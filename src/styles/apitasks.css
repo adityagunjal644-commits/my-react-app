@@ -1,0 +1,79 @@
+/*
+ * Styles for the API Tasks page (Week 4).
+ * Scoped under .taskflow like the Week 3 styles, and they reuse its colour
+ * variables (--surface, --border, --danger ...) so the dark theme works.
+ */
+
+.taskflow .api-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.taskflow .user-chip {
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+/* ---------- loading skeleton ---------- */
+.taskflow .skeleton-row {
+  height: 52px;
+  margin-bottom: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--border) 25%,
+    var(--surface) 50%,
+    var(--border) 75%
+  );
+  background-size: 200% 100%;
+  border-radius: var(--radius);
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Respect users who ask their system to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  .taskflow .skeleton-row {
+    animation: none;
+  }
+}
+
+/* ---------- error banner ---------- */
+.taskflow .banner-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  color: var(--danger);
+  background: var(--surface);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+}
+.taskflow .banner-error p {
+  margin: 4px 0 0;
+  color: var(--text);
+}
+
+/* Text for screen readers only. */
+.taskflow .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

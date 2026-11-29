@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { Button, Input, Card, Badge, Modal, Navbar } from './components';
 import TasksPage from './pages/TasksPage';
 import { useHashRoute } from './hooks/useHashRoute';
+import ApiTasksPage from './pages/ApiTasksPage';
 import './App.css';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'Tasks', href: '#tasks' },
   { label: 'About', href: '#about' },
+    { label: 'API Tasks', href: '#api-tasks' },
 ];
 
 function App() {
@@ -20,10 +22,11 @@ function App() {
     <>
       <Navbar brand="Task Manager" links={NAV_LINKS} />
 
-      {route === 'tasks' ? (
+            {route === 'tasks' ? (
         <TasksPage />
-      ) : (
-        <main style={{ padding: 24 }}>
+      ) : route === 'api-tasks' ? (
+        <ApiTasksPage />
+      ) : (        <main style={{ padding: 24 }}>
           <h1>UI Component Library</h1>
 
           <h2>Button variants</h2>
